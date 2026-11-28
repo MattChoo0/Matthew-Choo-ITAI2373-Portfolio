@@ -12,6 +12,16 @@ Later on, NewsBot 2.0 builds on the team's midterm foundation (TF-IDF classifica
 
 Content Analysis
 - Classification: TF-IDF (up to 5,000 features, unigrams/bigrams) with Logistic Regression tuned via 3-fold grid search to predict categories, confidence scores, and top candidates.
+- Sentiment & Entities: VADER for positive, negative, or neutral sentiment; spaCy for people, organizations, locations, dates, and monetary values (noting co-occurrence indicates potential links rather than proven relationships).
+- Topic Modeling & Trends: LDA and NMF topic discovery explored via an interactive Plotly tool, alongside a limited BBC RSS sample (119 snippets across 34 dates, with 6 dates having enough volume to chart) that is too small/uneven to establish long-term trends.
+
+Language Understanding
+- Summarization: Extractive and transformer-based summaries; grounding with source context retained 5/5 checked facts vs. 3/5 without grounding.
+- Semantic Retrieval: Sentence-transformer embeddings (with a TF-IDF fallback) and query expansion (e.g., car → automobile, vehicle), which shifted result rankings without establishing improved relevance.
+
+Multilingual Intelligence
+- Uses langdetect to identify input language and Helsinki-NLP models to translate Spanish and French into English, tested on short linked paraphrases.
+
 This system could be useful for news organizations and businesses that need to process large amounts of news content.
 
 Our Newsbot 2.0 is based on Team MAEL's midterm project Newsbot 1.0
