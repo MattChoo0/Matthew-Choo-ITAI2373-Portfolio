@@ -22,6 +22,15 @@ Language Understanding
 Multilingual Intelligence
 - Uses langdetect to identify input language and Helsinki-NLP models to translate Spanish and French into English, tested on short linked paraphrases.
 
+Conversational Interface & Outputs
+- Supports category/sentiment filtering, search, summarization, follow-up references (e.g., "summarize the second one"), pagination, and CSV/HTML report exports, while rejecting date filters on the undated BBC dataset.
+
+Data, Evaluation & Next Steps
+The primary dataset consists of 1,440 BBC News articles evenly spread across five categories (business, entertainment, politics, sport, tech) with a clean, stratified 80/20 train/test split and no missing or duplicate text in the prepared data.
+
+- Evaluation Results: Achieved 96.18% accuracy (277/288 held-out articles), 96.06% macro F1, and passed 22/22 automated functional checks in Google Colab.
+- Applications & Future Work: Useful for media monitoring and research/business topic discovery, with planned improvements including human evaluation, dated search support, and stronger relation extraction.
+
 This system could be useful for news organizations and businesses that need to process large amounts of news content.
 
 Our Newsbot 2.0 is based on Team MAEL's midterm project Newsbot 1.0
