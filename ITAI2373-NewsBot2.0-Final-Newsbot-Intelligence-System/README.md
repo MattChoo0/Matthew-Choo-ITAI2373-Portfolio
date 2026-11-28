@@ -6,7 +6,9 @@
 
 For our Final project, we developed a NewsBot Intelligence System 2.0 that uses Natural Language Processing (NLP) and machine learning to analyze news articles.
 
-Our goal was to combine the NLP techniques we learned in class into one working system. NewsBot 2.0 can automatically classify news articles, analyze sentiment, identify named entities, and examine grammatical patterns.
+Our Newsbot 2.0 is based on Team MAEL's midterm project Newsbot 1.0
+
+Our goal was to combine the NLP techniques we learned in class into one working system. NewsBot 2.0 can automatically classify news articles, analyze sentiment, identify named entities, and examine grammatical patterns. 
 
 Later on, NewsBot 2.0 builds on the team's midterm foundation (TF-IDF classification, VADER, and spaCy) by adding topic modeling, summarization, semantic retrieval, multilingual translation, conversational queries, and automated testing across four modules which are Content Analysis, Language Understanding, Multilingual Intelligence and Conversational Interface & Outputs.
 
@@ -33,5 +35,5 @@ The primary dataset consists of 1,440 BBC News articles evenly spread across fiv
 
 This system could be useful for news organizations and businesses that need to process large amounts of news content.
 
-Our Newsbot 2.0 is based on Team MAEL's midterm project Newsbot 1.0
+
 
