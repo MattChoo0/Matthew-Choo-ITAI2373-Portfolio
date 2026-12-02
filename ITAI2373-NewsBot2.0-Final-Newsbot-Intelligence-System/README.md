@@ -35,4 +35,10 @@ The primary dataset consists of 1,440 BBC News articles evenly spread across fiv
 
 This system could be useful for news organizations and businesses that need to process large amounts of news content.
 
+Part 1: Setup Instructions (NewsBot Intelligence System 2.0)
+1. Environment & Runtime
+Platform: Google Colab (recommended) or local Jupyter Notebook / Python 3.10+ environment.
 
+Hardware: Standard CPU works for TF-IDF, Logistic Regression, LDA/NMF, VADER, and spaCy; a T4 GPU in Colab is recommended for faster transformer summarization (DistilBART) and neural translation (OPUS-MT).
+
+Storage (Optional): Mount Google Drive if persisting datasets, model caches, or exported evaluation artifacts across sessions.
