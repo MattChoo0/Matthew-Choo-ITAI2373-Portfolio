@@ -37,8 +37,55 @@ This system could be useful for news organizations and businesses that need to p
 
 Part 1: Setup Instructions (NewsBot Intelligence System 2.0)
 1. Environment & Runtime
-Platform: Google Colab (recommended) or local Jupyter Notebook / Python 3.10+ environment.
 
-Hardware: Standard CPU works for TF-IDF, Logistic Regression, LDA/NMF, VADER, and spaCy; a T4 GPU in Colab is recommended for faster transformer summarization (DistilBART) and neural translation (OPUS-MT).
+- Platform: Google Colab (recommended) or local Jupyter Notebook / Python 3.10+ environment.
+- Hardware: Standard CPU works for TF-IDF, Logistic Regression, LDA/NMF, VADER, and spaCy; a T4 GPU in Colab is recommended for faster transformer summarization (DistilBART) and neural translation (OPUS-MT).
+- Storage (Optional): Mount Google Drive if persisting datasets, model caches, or exported evaluation artifacts across sessions.
 
-Storage (Optional): Mount Google Drive if persisting datasets, model caches, or exported evaluation artifacts across sessions.
+2. Install Dependencies
+Run the following in your setup cell to install required NLP, retrieval, visualization, and RSS libraries:
+
+pip install -q scikit-learn pandas numpy plotly spacy nltk vaderSentiment \
+    transformers sentence-transformers feedparser langdetect
+
+Download the required spaCy and NLTK resources:
+
+import nltk
+nltk.download('vader_lexicon')
+nltk.download('punkt')
+nltk.download('stopwords')
+
+python -m spacy download en_core_web_sm
+
+3. Dataset & Model Configuration
+- BBC News Dataset: Place BBC News Train.csv (and the held-out test split) in your working directory or mounted Google Drive path.
+- Pretrained Models (Optional / Graceful Fallback):
+  1. Embeddings: sentence-transformers (automatically falls back to TF-IDF if unavailable).
+  2. Summarization: sshleifer/distilbart-cnn-12-6 (falls back to extractive summarization if offline).
+  3. Translation: Helsinki-NLP OPUS-MT (es-en, fr-en) for Spanish/French translation (gated so downstream multilingual analysis is skipped if translation fails).
+- Live RSS Feeds: Requires outbound internet access to fetch official BBC RSS XML feeds; offline runs safely skip or use fixture tests.
+
+4. Execution & Verification
+
+- Run cells sequentially from preprocessing through evaluation—do not skip model-fitting cells, as downstream modules (RSS scoring, conversational assistant, and audit tables) reuse fitted vectorizers and classifiers without refitting.
+- Run NewsBot2TestSuite: Confirm all 22/22 automated checks pass across preprocessing, classification bounds, search/query expansion, dialogue state, pagination IDs, RSS date parsing, and fixture validation.
+- Verify Exported Artifacts: Confirm the following files are generated in your working directory:
+
+newsbot2_evaluation.json
+
+newsbot2_final_metrics.csv
+
+newsbot2_final_verification.csv
+
+newsbot2_eight_evaluations.csv
+
+newsbot2_search_comparison.csv
+
+newsbot2_multilingual_source_comparison.csv
+
+newsbot2_real_multilingual_coverage.csv
+
+newsbot2_source_similarity.csv
+
+newsbot2_three_example_summaries.csv
+
