@@ -95,3 +95,18 @@ Matthew Choo - Architecture, Guardrails & Core Preprocessing
 - Designed the end-to-end modular pipeline architecture and strict data-integrity guardrails (no synthetic timestamps on undated BBC data, train/test separation, graceful fallbacks).
 - Implemented text preprocessing, dataset splitting, and reproducible JSON/CSV export routines.
 - Authored the Introduction & Guardrails section of the presentation and video script.
+
+Armani Robleromejia - Classification, Topics, Sentiment, NER & Summarization
+- Built and tuned the TF-IDF + Logistic Regression classifier (GridSearchCV, ~0.962 accuracy / ~0.961 macro F1) and ran held-out error analysis.
+- Implemented LDA/NMF topic modeling with interactive Plotly visualizations, VADER sentiment scoring, and spaCy NER + tentative verb-pair checks.
+- Developed extractive, transformer (DistilBART), and source-grounded hybrid summarization with separate source/model formatting.
+
+Elham Timory - Multilingual, Dated RSS & Conversational Assistant
+- Implemented language detection and local OPUS-MT Spanish/French-to-English translation with gated downstream analysis.
+- Built the timezone-aware BBC RSS fetcher, URL deduplication, and multi-day gated NMF/VADER trend plots.
+- Developed the stateful conversational assistant supporting category/sentiment filters, non-overlapping 'more' pagination, ordinal follow-ups, compound queries, and date-filter refusals.
+
+Laura Conover - Testing, Case Study, Audit & Final Deliverables
+- Built and validated the 22-check NewsBot2TestSuite covering unit, dialogue, visualization, RSS, and fixture tests.
+- Conducted the 3-outlet cross-language paraphrase case study (The Guardian, EL PAÍS, Le Monde) and TF-IDF cosine similarity baseline.
+- Compiled the 8-criteria qualitative review, requirement verification matrix, final PowerPoint deck, and 4-part team video script.
