@@ -89,3 +89,9 @@ newsbot2_source_similarity.csv
 
 newsbot2_three_example_summaries.csv
 
+Part 2: Individual Contribution Summary (Team M.A.E.L)
+
+Matthew Choo - Architecture, Guardrails & Core Preprocessing
+- Designed the end-to-end modular pipeline architecture and strict data-integrity guardrails (no synthetic timestamps on undated BBC data, train/test separation, graceful fallbacks).
+- Implemented text preprocessing, dataset splitting, and reproducible JSON/CSV export routines.
+- Authored the Introduction & Guardrails section of the presentation and video script.
